@@ -139,9 +139,7 @@ function showLoginScreen() {
     dashboardScreen.style.display = 'none';
     loginScreen.classList.add('fade-in');
     
-    // Prefill demo credentials and focus
     setTimeout(() => {
-        prefillDemoCredentials();
         const emailInput = document.getElementById('email');
         if (emailInput) emailInput.focus();
     }, 100);
@@ -505,14 +503,6 @@ function setButtonLoading(button, loading) {
         btnText.style.display = loading ? 'none' : 'inline';
         btnSpinner.style.display = loading ? 'inline' : 'none';
     }
-}
-
-// Prefill demo credentials for testing
-function prefillDemoCredentials() {
-    const emailInput = document.getElementById('email');
-    const passwordInput = document.getElementById('password');
-    if (emailInput) emailInput.value = 'demo@analyzer.com';
-    if (passwordInput) passwordInput.value = 'demo123';
 }
 
 // Handle content script messaging for review extraction
