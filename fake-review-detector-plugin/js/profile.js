@@ -20,23 +20,27 @@ let isPasswordVisible = false;
 let actualPassword = 'demo123'; // This will be loaded from storage
 
 document.addEventListener('DOMContentLoaded', function() {
-    ensureLoggedIn(function(isLoggedIn, data) {
-        if (isLoggedIn) {
-            // User is now "logged in", proceed as usual
-            loadUserProfile(); // or your logic here
-            setupProfileEventListeners();
-            addInteractiveEffects();
+
+    function ensureLoggedIn(callback) {
+    chrome.storage.local.get(['isLoggedIn', 'userName', 'userEmail', 'userPassword'], function(data) {
+        if (data.isLoggedIn) {
+            callback(true, data);
         } else {
-            window.location.href = 'popup.html'; // or your login page
+            callback(false, null);
         }
     });
-});
+}
 
-// Initialize profile page
-document.addEventListener('DOMContentLoaded', function() {
-    loadUserProfile();
-    setupProfileEventListeners();
-    addInteractiveEffects();
+    ensureLoggedIn(function(isLoggedIn, data) {
+            if (isLoggedIn) {
+                // User is now "logged in", proceed as usual
+                loadUserProfile(); // or your logic here
+                setupProfileEventListeners();
+                addInteractiveEffects();
+            } else {
+                window.location.href = 'popup.html'; // or your login page
+            }
+        });
 });
 
 // Setup event listeners
