@@ -5,16 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fake Review Detector</title>
     <link rel="stylesheet" href="../css/styles.css">
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous"/>
     <script src="../libs/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    <!-- Landing Screen -->
+    <!-- Landing Screen for non-logged in users -->
     <div class="main-container" id="landingScreen">
-        <!-- Compact Warning Header -->
+        <!-- The Warning Header -->
         <div class="header-section warning-compact">
             <div class="warning-icon">⚠️</div>
             <div class="warning-content">
@@ -23,9 +20,9 @@
             </div>
         </div>
 
-        <!-- Content Area -->
+        <!-- Content -->
         <div class="content-area">
-            <!-- Hotel Analysis -->
+            <!-- Hotel Analysis section-->
             <div class="hotel-section">
                 <h2 class="hotel-name" id="hotelNameLanding">Hotel name</h2>
                 
@@ -67,9 +64,9 @@
         </div>
     </div>
 
-    <!-- Dashboard Screen -->
+    <!-- Dashboard Screen for logged in users-->
     <div class="main-container" id="dashboardScreen" style="display: none;">
-        <!-- Compact Welcome Header -->
+        <!-- Welcome Header -->
         <div class="header-section welcome-compact">
             <div class="welcome-icon">👋</div>
             <div class="welcome-content">
@@ -78,9 +75,9 @@
             </div>
         </div>
 
-        <!-- Content Area -->
+        <!-- Content -->
         <div class="content-area">
-            <!-- Hotel Analysis -->
+            <!-- Hotel Analysis section-->
             <div class="hotel-section">
                 <h2 class="hotel-name" id="hotelName">Hotel name</h2>
                 
@@ -128,7 +125,7 @@
         <div class="login-container">
             <!-- Login Header -->
             <div class="login-header">
-                <div class="login-title">Review Analyzer</div>
+                <div class="login-title">Fake Hotel Review Detector</div>
             </div>
 
             <div class="login-content">
@@ -187,7 +184,7 @@
         </div>
     </div>
 
-    <!-- Message Display -->
+    <!-- Messag are display here -->
     <div class="message-toast" id="messageToast"></div>
 
     <script src="../js/popup.js"></script>
