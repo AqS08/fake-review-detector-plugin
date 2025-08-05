@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Loading animation</title>
+    <link rel="stylesheet" href="../css/loader.css">
+</head>
+<body>
+    <div class="loading-overlay">
+        <div class="loading-box glass-effect">
+        <h2 class="title">Fake Hotel Review Detector</h2>
+        <div class="circular-loader">
+            <svg class="progress-ring" width="120" height="120">
+            <circle class="progress-ring__circle-bg" stroke="#e0e0e0" stroke-width="10" fill="transparent" r="50" cx="60" cy="60"/>
+            <circle class="progress-ring__circle" stroke="#593ce7" stroke-width="10" fill="transparent" r="50" cx="60" cy="60"/>
+            <text x="60" y="68" text-anchor="middle" font-size="24px" fill="#593ce7" class="progress-text">0%</text>
+            </svg>
+        </div>
+        <p class="subtitle">Analyzing your hotel reviews...</p>
+        </div>
+    </div>
+
+    <script src="../js/loader.js"></script>
+</body>
+</html>

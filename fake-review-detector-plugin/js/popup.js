@@ -211,20 +211,24 @@ function updatePieChartLanding(genuinePercent) {
 // Display result button on landing - Opens results page
 function displayResultLanding() {
   // Placeholder for future loader
-  showFutureLoadingAnimation();
+    showFutureLoadingAnimation();
 
   // Generate sample analysis data
-  const analysisData = generateSampleAnalysisData(currentHotel);
+    const analysisData = generateSampleAnalysisData(currentHotel);
 
   // Open results page in new tab
-  openResultsPageWithLoading(analysisData);
+    const encodedData = encodeURIComponent(JSON.stringify(analysisData));
+    const loadingUrl = chrome.runtime.getURL(`html/loading.html?data=${encodedData}`);
+    window.open(loadingUrl, '_blank');
+
+
 }
 
 // Placeholder function for future loading animation
 function showFutureLoadingAnimation() {
   // Intentionally left blank
   // Add overlay display or animation here in future
-  console.log("Loading animation placeholder – implement later if needed.");
+    console.log("Loading animation placeholder – implement later if needed.");
 }
 
 
@@ -259,52 +263,15 @@ function updatePieChart(genuinePercent) {
     }, 150);
 }
 
-// Display result on dashboard - Opens results page
 function displayResult() {
     if (!displayResultBtn) return;
-    displayResultBtn.textContent = 'Analyzing...';
-    displayResultBtn.disabled = true;
 
-    // Generate sample analysis data
     const analysisData = generateSampleAnalysisData(currentHotel);
-    
-    // Save to history for logged-in users
-    chrome.storage.local.get(['analysisHistory', 'isLoggedIn'], function(result) {
-        if (result.isLoggedIn) {
-            const history = result.analysisHistory || [];
-            const historyEntry = {
-                hotelName: currentHotel.name,
-                genuine: currentHotel.genuine,
-                fake: currentHotel.fake,
-                timestamp: new Date().toISOString(),
-                date: new Date().toLocaleDateString(),
-                analysisId: generateAnalysisId()
-            };
-            history.unshift(historyEntry);
-            if (history.length > 50) {
-                history.splice(50);
-            }
-            chrome.storage.local.set({ analysisHistory: history });
-        }
-    });
-
-    // Open results page in new tab with loading
-    openResultsPageWithLoading(analysisData);
-    
-    // Reset button immediately since loading happens in new tab
-    displayResultBtn.textContent = 'Display result';
-    displayResultBtn.disabled = false;
-    
-    // Update pie chart animation
-    if (pieChart) {
-        pieChart.style.transform = 'scale(1.1)';
-        setTimeout(() => {
-            pieChart.style.transform = 'scale(1)';
-        }, 200);
-    }
-    
-    showMessage('Analysis complete!', 'success');
+    const encodedData = encodeURIComponent(JSON.stringify(analysisData));
+    const loadingUrl = chrome.runtime.getURL(`html/loading.html?data=${encodedData}`);
+    window.open(loadingUrl, '_blank');
 }
+
 
 // Generate sample analysis data for demonstration
 function generateSampleAnalysisData(hotel) {

@@ -1,0 +1,76 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+    height: 100vh;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.loading-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+}
+
+.loading-box {
+    text-align: center;
+    padding: 80px 70px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(28px);
+    box-shadow: 0 16px 56px rgba(0, 0, 0, 0.15);
+    width: 820px;
+    max-width: 95%;
+    transition: all 0.3s ease;
+}
+
+.title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #444;
+    margin-top: 30px;
+    font-weight: 500;
+}
+
+.circular-loader {
+    margin: 30px 0;
+}
+
+.progress-ring__circle-bg {
+    stroke-dasharray: 502; /* 2πr where r = 80 */
+    stroke-dashoffset: 0;
+}
+
+.progress-ring__circle {
+    stroke-dasharray: 502;
+    stroke-dashoffset: 502;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.05s linear;
+}
+
+.progress-text {
+    font-weight: bold;
+    font-size: 1.5rem;
+    fill: #593ce7;
+}

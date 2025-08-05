@@ -703,7 +703,7 @@ async function handleDownloadReal() {
 function initializeDownloadHandler() {
     // Check if we're in development or production
     const isDevelopment = window.location.hostname === 'localhost' || 
-                         window.location.protocol === 'chrome-extension:';
+    window.location.protocol === 'chrome-extension:';
     
     if (isDevelopment) {
         // Use mock download for development
