@@ -267,6 +267,30 @@ function displayResult() {
     if (!displayResultBtn) return;
 
     const analysisData = generateSampleAnalysisData(currentHotel);
+
+    chrome.storage.local.get(['analysisHistory'], function(result) {
+    const history = result.analysisHistory || [];
+    const today = new Date().toLocaleDateString();
+
+    const alreadyExists = history.some(entry =>
+        entry.hotelName === currentHotel.name &&
+        entry.date === today
+    );
+
+    if (!alreadyExists) {
+        const historyEntry = {
+            hotelName: currentHotel.name,
+            genuine: currentHotel.genuine,
+            fake: currentHotel.fake,
+            timestamp: new Date().toISOString(),
+            date: today,
+            analysisId: generateAnalysisId()
+        };
+        history.unshift(historyEntry);
+        if (history.length > 50) history.splice(50);
+        chrome.storage.local.set({ analysisHistory: history });
+    }
+    });
     const encodedData = encodeURIComponent(JSON.stringify(analysisData));
     const loadingUrl = chrome.runtime.getURL(`html/loading.html?data=${encodedData}`);
     window.open(loadingUrl, '_blank');
