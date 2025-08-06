@@ -1,36 +1,30 @@
 // History page JavaScript functionality
 
-// DOM elements
 const historyScreen = document.getElementById('historyScreen');
 const historyList = document.getElementById('historyList');
-const noHistory = document.getElementById('noHistory');
 const messageToast = document.getElementById('messageToast');
 
-// Navigation elements
 const analysisTabHistory = document.getElementById('analysisTabHistory');
 const historyTabHistory = document.getElementById('historyTabHistory');
 const profileTabHistory = document.getElementById('profileTabHistory');
 
-// Initialize history page
 document.addEventListener('DOMContentLoaded', function() {
     checkLoginAndLoadHistory();
     setupHistoryEventListeners();
     addInteractiveEffects();
 });
 
-// Check login status via PHP session and then load history
 function checkLoginAndLoadHistory() {
     $.ajax({
-        url: 'http://127.0.0.1:8888/fake-review-detector-plugin/fake-review-detector-plugin/php/get_profile.php', // update path as needed
+        url: 'http://127.0.0.1:8888/fake-review-detector-plugin/fake-review-detector-plugin/php/get_profile.php',
         method: 'GET',
         xhrFields: { withCredentials: true },
         success: function(data) {
             if (data.success) {
-                // User is logged in (session active)
                 chrome.storage.local.get(['analysisHistory'], function(result) {
-                const history = result.analysisHistory || [];
-                loadHistoryData(history);
-            });
+                    const history = result.analysisHistory || [];
+                    loadHistoryData(history);
+                });
             } else {
                 showMessage('Please log in to view history', 'error');
                 setTimeout(function() {
@@ -47,54 +41,37 @@ function checkLoginAndLoadHistory() {
     });
 }
 
-// Setup event listeners
 function setupHistoryEventListeners() {
-    // Navigation tabs
     if (analysisTabHistory) {
-        analysisTabHistory.addEventListener('click', function() {
-            navigateToTab('analysis');
-        });
+        analysisTabHistory.addEventListener('click', () => navigateToTab('analysis'));
     }
     if (historyTabHistory) {
-        historyTabHistory.addEventListener('click', function() {
-            navigateToTab('history');
-        });
+        historyTabHistory.addEventListener('click', () => navigateToTab('history'));
     }
     if (profileTabHistory) {
-        profileTabHistory.addEventListener('click', function() {
-            navigateToTab('profile');
-        });
+        profileTabHistory.addEventListener('click', () => navigateToTab('profile'));
     }
 }
 
-// Load history data
 function loadHistoryData(history) {
     if (!historyList) return;
-    
-    // Clear existing content
-    historyList.innerHTML = '';
-    
-    if (history.length === 0) {
-        // Show no history message
-    if (history.length === 0) {
-    // Optionally, show a simple message or leave empty
-    const noDataMsg = document.createElement('p');
-    noDataMsg.textContent = 'No past analysis found.';
-    noDataMsg.style.textAlign = 'center';
-    noDataMsg.style.marginTop = '20px';
-    noDataMsg.style.color = 'Red';
-    noDataMsg.style.fontSize = '20px';
-    historyList.appendChild(noDataMsg);
-}
 
+    historyList.innerHTML = '';
+
+    if (history.length === 0) {
+        const noDataMsg = document.createElement('p');
+        noDataMsg.textContent = 'No past analysis found.';
+        noDataMsg.style.textAlign = 'center';
+        noDataMsg.style.marginTop = '20px';
+        noDataMsg.style.color = 'Red';
+        noDataMsg.style.fontSize = '20px';
+        historyList.appendChild(noDataMsg);
     } else {
-        // Create history items
         history.forEach(function(item, index) {
             const historyItem = createHistoryItem(item, index);
             historyList.appendChild(historyItem);
         });
-        
-        // Add staggered animation
+
         const items = historyList.querySelectorAll('.history-item');
         items.forEach(function(item, index) {
             item.style.animationDelay = (index * 0.1) + 's';
@@ -103,12 +80,10 @@ function loadHistoryData(history) {
     }
 }
 
-// Create history item
 function createHistoryItem(item, index) {
     const historyItem = document.createElement('div');
     historyItem.className = 'history-item';
-    
-    // Format date
+
     const date = new Date(item.timestamp || item.date);
     const formattedDate = date.toLocaleDateString('en-US', {
         month: 'short',
@@ -117,15 +92,14 @@ function createHistoryItem(item, index) {
         hour: '2-digit',
         minute: '2-digit'
     });
-    
-    // Determine result color based on genuine percentage
+
     let resultClass = 'genuine-medium';
     if (item.genuine >= 70) {
         resultClass = 'genuine-high';
     } else if (item.genuine < 50) {
         resultClass = 'genuine-low';
     }
-    
+
     historyItem.innerHTML = `
         <div class="history-item-header">
             <div class="hotel-name-history">${item.hotelName}</div>
@@ -143,40 +117,30 @@ function createHistoryItem(item, index) {
             </div>
         </div>
     `;
-    
-    // Add click handler for the entire item
+
     historyItem.addEventListener('click', function(e) {
-        // Don't trigger if clicking on button
         if (!e.target.closest('.view-details-btn')) {
             openHistoryResult(item.analysisId || index);
         }
     });
-    
+
     return historyItem;
 }
 
-// Open history result
 function openHistoryResult(analysisId) {
     chrome.storage.local.get(['analysisHistory'], function(result) {
         const history = result.analysisHistory || [];
         let item = null;
-        
-        // Find the item by analysisId or by index
+
         if (typeof analysisId === 'string' && analysisId.startsWith('analysis_')) {
-            item = history.find(function(h) {
-                return h.analysisId === analysisId;
-            });
+            item = history.find(h => h.analysisId === analysisId);
         } else {
             item = history[parseInt(analysisId)];
         }
-        
+
         if (item) {
-            // Generate analysis data from history item
             const analysisData = generateAnalysisDataFromHistory(item);
-            
-            // Open results page in new tab
             openResultsPageWithLoading(analysisData);
-            
             showMessage('Opening analysis results...', 'success');
         } else {
             showMessage('Analysis not found', 'error');
@@ -184,9 +148,7 @@ function openHistoryResult(analysisId) {
     });
 }
 
-// Generate analysis data from history item
 function generateAnalysisDataFromHistory(historyItem) {
-    // Sample data generation (similar to popup.js)
     const sampleWordClouds = [
         [
             { word: "excellent", size: 32 }, { word: "service", size: 28 }, { word: "clean", size: 24 },
@@ -199,7 +161,7 @@ function generateAnalysisDataFromHistory(historyItem) {
             { word: "pool", size: 14 }, { word: "view", size: 12 }, { word: "relaxing", size: 10 }
         ]
     ];
-    
+
     const sampleReviewers = [
         [
             { name: "TravelGuru", reviewCount: 12 },
@@ -212,7 +174,7 @@ function generateAnalysisDataFromHistory(historyItem) {
             { name: "BusinessTraveler", reviewCount: 25 }
         ]
     ];
-    
+
     const sampleReviews = [
         [
             { reviewer: "TravelGuru", reviewText: "Nice place! High five!", classification: "genuine", percentage: 85 },
@@ -225,9 +187,9 @@ function generateAnalysisDataFromHistory(historyItem) {
             { reviewer: "BusinessTraveler", reviewText: "Perfect for business trips", classification: "genuine", percentage: 78 }
         ]
     ];
-    
+
     const randomIndex = Math.floor(Math.random() * 2);
-    
+
     return {
         hotelName: historyItem.hotelName,
         genuinePercentage: historyItem.genuine,
@@ -240,82 +202,20 @@ function generateAnalysisDataFromHistory(historyItem) {
     };
 }
 
-// Generate unique analysis ID
-function generateAnalysisId() {
-    return 'analysis_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-}
-
-// Open results page in new tab with proper loading
-function openResultsPageWithLoading(analysisData) {
-    try {
-        // Encode data to pass via URL
-        const encodedData = encodeURIComponent(JSON.stringify(analysisData));
-        const resultsUrl = chrome.runtime.getURL('html/results.html?data=' + encodedData + '&loading=true');
-        
-        // Open in new tab
-        chrome.tabs.create({
-            url: resultsUrl,
-            active: true
-        });
-    } catch (error) {
-        console.error('Error opening results page:', error);
-        showMessage('Error opening results page', 'error');
-    }
-}
-
-// Navigate to different tabs/pages
-function navigateToTab(tabName) {
-    switch(tabName) {
-        case 'analysis':
-            // Navigate back to main popup (analysis tab)
-            window.location.href = 'popup.html';
-            break;
-        case 'history':
-            // Already on history page
-            showMessage('You are already on the history page', 'info');
-            break;
-        case 'profile':
-            // Navigate to profile page
-            window.location.href = 'profile.html';
-            break;
-        default:
-            showMessage('Navigation not available', 'error');
-    }
-}
-
-// Show messages
-function showMessage(text, type) {
-    if (!messageToast) return;
-
-    messageToast.textContent = text;
-    messageToast.className = 'message-toast ' + type;
-    messageToast.classList.add('show');
-
-    // Auto hide after 3 seconds
-    setTimeout(function() {
-        messageToast.classList.remove('show');
-    }, 3000);
-}
-
-// Add interactive effects
 function addInteractiveEffects() {
-    // Add hover effects for history items (will be applied when items are created)
     document.addEventListener('mouseover', function(e) {
         if (e.target.closest('.history-item')) {
             const item = e.target.closest('.history-item');
             item.style.transform = 'translateY(-2px) scale(1.02)';
         }
     });
-    
+
     document.addEventListener('mouseout', function(e) {
         if (e.target.closest('.history-item')) {
             const item = e.target.closest('.history-item');
             item.style.transform = 'translateY(0) scale(1)';
         }
     });
-    
-    // Add ripple effect to buttons
-    document.addEventListener('click', function(e) {
-    });
-}
 
+    document.addEventListener('click', function(e) {});
+}

@@ -1,24 +1,5 @@
 // JS for login & signup AJAX (put in js/auth.js)
 
-function showMessage(msg, type) {
-    var toast = document.getElementById('messageToast');
-    toast.textContent = msg;
-    toast.className = "message-toast " + type;
-    toast.classList.add('show');
-    setTimeout(function() { toast.classList.remove('show'); }, 2500);
-}
-
-function setButtonLoading(btn, loading) {
-    if (!btn) return;
-    var btnText = btn.querySelector('.btn-text');
-    var btnSpinner = btn.querySelector('.btn-spinner');
-    btn.disabled = loading;
-    if (btnText && btnSpinner) {
-        btnText.style.display = loading ? 'none' : 'inline';
-        btnSpinner.style.display = loading ? 'inline' : 'none';
-    }
-}
-
 document.addEventListener('DOMContentLoaded', function() {
     // LOGIN
     var loginBtn = document.getElementById('loginBtn');
@@ -48,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 userName: data.username,
                                 userId: data.userId,
                                 loginTime: new Date().toISOString(),
-                                userPassword: password // <-- SAVE the real password here!
+                                userPassword: password
                             }, function() {
                                 showMessage('Login successful!', 'success');
                                 setTimeout(function() {
@@ -103,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 userEmail: email,
                                 userName: username,
                                 loginTime: new Date().toISOString(),
-                                userPassword: password // <-- SAVE the real password here!
+                                userPassword: password
                             }, function() {
                                 showMessage('Signup successful!', 'success');
                                 setTimeout(function() {
