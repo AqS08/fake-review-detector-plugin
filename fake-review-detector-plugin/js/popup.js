@@ -81,7 +81,7 @@ function setupEventListeners() {
         chrome.storage.local.get(['isLoggedIn'], function(result) {
             if (result.isLoggedIn) {
                 // Show history view within popup
-                switchTab('history');
+                navigateToTab('history');
             } else {
                 showLoginRequiredMessage();
             }
@@ -109,12 +109,10 @@ function setupEventListeners() {
     // Dashboard listeners
     logoutBtn?.addEventListener('click', handleLogout);
     displayResultBtn?.addEventListener('click', displayResult); // Opens new tab for results
-    analysisTab?.addEventListener('click', () => switchTab('analysis'));
-    historyTab?.addEventListener('click', () => {
-    window.location.href = 'history.html';
-});
+    analysisTab?.addEventListener('click', () => navigateToTab('analysis'));
+    historyTab?.addEventListener('click', () => navigateToTab('history'));
+    profileTab?.addEventListener('click', () => navigateToTab('profile'));
 
-    profileTab?.addEventListener('click', () => switchTab('profile')); // Stays in popup
 
     // Password toggle logic
     setupPasswordToggle('password', 'loginPasswordToggle', 'loginPasswordToggleIcon');
@@ -375,11 +373,6 @@ function openResultsPageWithLoading(analysisData) {
     }
 }
 
-// Navigate to profile page within popup
-function openProfilePage() {
-    window.location.href = 'profile.html';
-}
-
 // Handle logout
 function handleLogout() {
     chrome.storage.local.remove(['isLoggedIn', 'userName', 'userEmail', 'loginTime', 'analysisHistory'], function() {
@@ -396,25 +389,28 @@ function showLoginRequiredMessage() {
 }
 
 // Switch tabs - Keep everything within popup except results
-function switchTab(tabName) {
-    document.querySelectorAll('.nav-item').forEach(tab => tab.classList.remove('active'));
-    switch(tabName) {
-        case 'analysis':
-            if (analysisTab) analysisTab.classList.add('active');
-            // Show analysis view
-            showAnalysisView();
-            break;
-        case 'history':
-            if (historyTab) historyTab.classList.add('active');
-            // Show history view within popup
-            showHistoryView();
-            break;
-        case 'profile':
-            if (profileTab) profileTab.classList.add('active');
-            // Navigate within popup, not new tab
-            window.location.href = 'profile.html';
-            break;
-    }
+function navigateToTab(tabName) {
+  document.querySelectorAll('.nav-item').forEach(tab => tab.classList.remove('active'));
+
+  switch (tabName) {
+    case 'analysis':
+      if (analysisTab) analysisTab.classList.add('active');
+      showAnalysisView();
+      break;
+
+    case 'history':
+      if (historyTab) historyTab.classList.add('active');
+      window.location.href = 'history.html';
+      break;
+
+    case 'profile':
+      if (profileTab) profileTab.classList.add('active');
+      window.location.href = 'profile.html';
+      break;
+
+    default:
+      showMessage('Unknown tab', 'error');
+  }
 }
 
 // Show analysis view (main dashboard)

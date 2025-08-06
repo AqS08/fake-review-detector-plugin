@@ -286,11 +286,11 @@ function navigateToTab(tabName) {
 // Show messages
 function showMessage(text, type) {
     if (!messageToast) return;
-    
+
     messageToast.textContent = text;
     messageToast.className = 'message-toast ' + type;
     messageToast.classList.add('show');
-    
+
     // Auto hide after 3 seconds
     setTimeout(function() {
         messageToast.classList.remove('show');
@@ -319,22 +319,3 @@ function addInteractiveEffects() {
     });
 }
 
-// Add ripple effect to buttons
-function addRippleEffect(button, event) {
-    const ripple = document.createElement('span');
-    const rect = button.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    const x = event.clientX - rect.left - size / 2;
-    const y = event.clientY - rect.top - size / 2;
-    
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = x + 'px';
-    ripple.style.top = y + 'px';
-    ripple.classList.add('ripple');
-    
-    button.appendChild(ripple);
-    
-    setTimeout(function() {
-        ripple.remove();
-    }, 600);
-}
