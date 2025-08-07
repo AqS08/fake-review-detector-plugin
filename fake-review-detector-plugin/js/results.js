@@ -10,7 +10,6 @@ const wordCloudContainer = document.getElementById('wordCloudContainer');
 const frequentReviewersList = document.getElementById('frequentReviewersList');
 const individualReviewsList = document.getElementById('individualReviewsList');
 const downloadBtn = document.getElementById('downloadBtn');
-const backBtn = document.getElementById('backBtn');
 const loadingOverlay = document.getElementById('loadingOverlay');
 
 let analysisData = {
@@ -46,14 +45,6 @@ function initializeResultsPage() {
 
 function setupEventListeners() {
     downloadBtn?.addEventListener('click', handleDownload);
-
-    backBtn?.addEventListener('click', handleBack);
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            handleBack();
-        }
-    });
 }
 
 function loadAnalysisData() {
@@ -297,17 +288,6 @@ function handleDownload() {
     } catch (error) {
         console.error("Error generating PDF:", error);
         alert("Failed to generate styled PDF.");
-    }
-}
-
-function handleBack() {
-    if (window.history.length > 1) {
-        window.history.back();
-    } else {
-        window.close();
-        setTimeout(() => {
-            showMessage('Please close this tab manually', 'info');
-        }, 500);
     }
 }
 
