@@ -148,59 +148,16 @@ function openHistoryResult(analysisId) {
     });
 }
 
-function generateAnalysisDataFromHistory(historyItem) {
-    const sampleWordClouds = [
-        [
-            { word: "excellent", size: 32 }, { word: "service", size: 28 }, { word: "clean", size: 24 },
-            { word: "staff", size: 22 }, { word: "location", size: 20 }, { word: "room", size: 18 },
-            { word: "comfortable", size: 16 }, { word: "recommend", size: 14 }, { word: "value", size: 12 }
-        ],
-        [
-            { word: "amazing", size: 30 }, { word: "beautiful", size: 26 }, { word: "perfect", size: 22 },
-            { word: "friendly", size: 20 }, { word: "helpful", size: 18 }, { word: "breakfast", size: 16 },
-            { word: "pool", size: 14 }, { word: "view", size: 12 }, { word: "relaxing", size: 10 }
-        ]
-    ];
-
-    const sampleReviewers = [
-        [
-            { name: "TravelGuru", reviewCount: 12 },
-            { name: "SarahGoe", reviewCount: 10 },
-            { name: "MaySmith", reviewCount: 20 }
-        ],
-        [
-            { name: "HotelExpert", reviewCount: 15 },
-            { name: "VacationLover", reviewCount: 8 },
-            { name: "BusinessTraveler", reviewCount: 25 }
-        ]
-    ];
-
-    const sampleReviews = [
-        [
-            { reviewer: "TravelGuru", reviewText: "Nice place! High five!", classification: "genuine", percentage: 85 },
-            { reviewer: "SarahGoe", reviewText: "Place too bad", classification: "genuine", percentage: 34 },
-            { reviewer: "MaySmith", reviewText: "Nice food", classification: "fake", percentage: 72 }
-        ],
-        [
-            { reviewer: "HotelExpert", reviewText: "Absolutely wonderful experience", classification: "genuine", percentage: 92 },
-            { reviewer: "VacationLover", reviewText: "Worst hotel ever", classification: "fake", percentage: 68 },
-            { reviewer: "BusinessTraveler", reviewText: "Perfect for business trips", classification: "genuine", percentage: 78 }
-        ]
-    ];
-
-    const randomIndex = Math.floor(Math.random() * 2);
-
-    return {
-        hotelName: historyItem.hotelName,
-        genuinePercentage: historyItem.genuine,
-        fakePercentage: historyItem.fake,
-        wordCloud: sampleWordClouds[randomIndex],
-        frequentReviewers: sampleReviewers[randomIndex],
-        individualReviews: sampleReviews[randomIndex],
-        analysisId: historyItem.analysisId || generateAnalysisId(),
-        timestamp: historyItem.timestamp || new Date().toISOString()
-    };
+function generateAnalysisDataFromHistory(item) {
+    return generateAnalysisData({
+        hotelName: item.hotelName,
+        genuine: item.genuine,
+        fake: item.fake,
+        analysisId: item.analysisId,
+        timestamp: item.timestamp
+    });
 }
+
 
 function addInteractiveEffects() {
     document.addEventListener('mouseover', function(e) {
