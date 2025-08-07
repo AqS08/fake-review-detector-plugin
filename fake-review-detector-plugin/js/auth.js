@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             }, function() {
                                 showMessage('Login successful!', 'success');
                                 setTimeout(function() {
-                                    window.location.href = 'profile.html';
+                                    window.location.href = 'popup.html';
                                 }, 800);
                             });
                         } else {
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             }, function() {
                                 showMessage('Signup successful!', 'success');
                                 setTimeout(function() {
-                                    window.location.href = 'profile.html';
+                                    window.location.href = 'popup.html';
                                 }, 800);
                             });
                         } else {
