@@ -14,7 +14,9 @@ const historyTabProfile = document.getElementById('historyTabProfile');
 const profileTabProfile = document.getElementById('profileTabProfile');
 
 let isPasswordVisible = false;
-let actualPassword = 'demo123'; // This will be loaded from storage
+// let actualPassword = 'demo123'; // This will be loaded from storage
+let actualPassword = ""; // Will be loaded from get_profile.php
+
 
 document.addEventListener('DOMContentLoaded', function() {
     function ensureLoggedIn(callback) {
