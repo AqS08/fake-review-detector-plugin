@@ -1,5 +1,3 @@
-// utils.js
-
 function showMessage(text, type = 'info') {
     const toast = document.getElementById('messageToast') || document.createElement('div');
     toast.id = 'messageToast';
@@ -71,17 +69,6 @@ function setupPasswordToggle(inputId, toggleId, iconId) {
 
 function generateAnalysisId() {
     return 'analysis_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-}
-
-function openResultsPageWithLoading(analysisData) {
-    try {
-        const encodedData = encodeURIComponent(JSON.stringify(analysisData));
-        const resultsUrl = chrome.runtime.getURL(`html/results.html?data=${encodedData}&loading=true`);
-        chrome.tabs.create({ url: resultsUrl, active: true });
-    } catch (error) {
-        console.error('Error opening results page:', error);
-        showMessage('Error opening results page', 'error');
-    }
 }
 
 function generateAnalysisData({ hotelName, genuine, fake, analysisId = null, timestamp = null }) {
